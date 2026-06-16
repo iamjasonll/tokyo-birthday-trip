@@ -1,46 +1,894 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tokyo Birthday Trip 2026</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>TOKYO BIRTHDAY TRIP｜Jason & Nick</title>
+  <meta name="description" content="Jason & Nick 的東京生日旅行手冊，採用霧面玻璃風格介面，支援手機版與 Google Maps 連結。" />
+  <style>
+    :root{
+      --bg:#f4ede3;
+      --bg-2:#efe6da;
+      --glass: rgba(255,255,255,.18);
+      --glass-2: rgba(255,255,255,.26);
+      --glass-3: rgba(255,255,255,.12);
+      --glass-deep: rgba(20,18,22,.34);
+      --text:#f9f5ef;
+      --text-dark:#2f2721;
+      --muted: rgba(255,255,255,.82);
+      --muted-dark:#6d5f54;
+      --line: rgba(255,255,255,.18);
+      --line-dark: rgba(120,98,78,.16);
+      --accent:#b98a58;
+      --accent-2:#8f6540;
+      --shadow: 0 22px 60px rgba(24, 18, 12, .26);
+      --shadow-soft: 0 12px 30px rgba(24, 18, 12, .15);
+      --radius-xl: 34px;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --max: 1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:-apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        linear-gradient(180deg, rgba(19,15,13,.42), rgba(19,15,13,.58)),
+        url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=80") center/cover fixed no-repeat;
+      min-height:100vh;
+      line-height:1.75;
+      overflow-x:hidden;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .page{
+      position:relative;
+      width:100%;
+      min-height:100vh;
+      overflow:hidden;
+      isolation:isolate;
+    }
+
+    .page::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.10), transparent 24%),
+        radial-gradient(circle at 80% 10%, rgba(255,220,175,.14), transparent 16%),
+        radial-gradient(circle at 68% 72%, rgba(100,255,240,.06), transparent 18%);
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    .shell{
+      width:min(var(--max), calc(100% - 28px));
+      margin:0 auto;
+    }
+
+    /* top bar */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:80;
+      padding:14px 0 10px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: linear-gradient(180deg, rgba(245,237,228,.78), rgba(245,237,228,.66));
+      border-bottom:1px solid rgba(255,255,255,.26);
+      box-shadow: 0 10px 40px rgba(18, 12, 8, .10);
+    }
+    .topbar-inner{
+      width:min(var(--max), calc(100% - 22px));
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand{
+      min-width:0;
+      color:var(--text-dark);
+    }
+    .brand .eyebrow{
+      font-size:12px;
+      letter-spacing:.28em;
+      text-transform:uppercase;
+      color:rgba(123,93,68,.82);
+      font-weight:900;
+      margin-bottom:4px;
+    }
+    .brand .name{
+      font-size:20px;
+      font-weight:900;
+      letter-spacing:.01em;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .brand .sub{
+      margin-top:2px;
+      font-size:13px;
+      font-weight:700;
+      color:rgba(84,64,49,.88);
+    }
+
+    .nav{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-end;
+    }
+    .nav a{
+      color:rgba(78,58,42,.92);
+      font-weight:900;
+      font-size:14px;
+      padding:13px 19px;
+      border-radius:999px;
+      background: rgba(255,255,255,.66);
+      border:1px solid rgba(255,255,255,.56);
+      box-shadow: 0 10px 20px rgba(56, 39, 23, .08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+      white-space:nowrap;
+    }
+    .nav a:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(56, 39, 23, .12);
+      background: rgba(255,255,255,.8);
+    }
+
+    /* hero */
+    .hero{
+      padding: 28px 0 18px;
+    }
+    .hero-frame{
+      position:relative;
+      border-radius: 44px;
+      overflow:hidden;
+      min-height: 760px;
+      display:grid;
+      place-items:center;
+      box-shadow: var(--shadow);
+      border:1px solid rgba(255,255,255,.18);
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.16), rgba(0,0,0,.45)),
+        url("https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=2000&q=80") center/cover no-repeat;
+    }
+
+    .hero-glass{
+      width:min(100%, 1130px);
+      padding: 32px;
+      border-radius: 38px;
+      background: rgba(28, 34, 40, .34);
+      border:1px solid rgba(255,255,255,.24);
+      box-shadow: 0 24px 70px rgba(0,0,0,.22);
+      backdrop-filter: blur(14px) saturate(115%);
+      -webkit-backdrop-filter: blur(14px) saturate(115%);
+      text-align:center;
+      margin: 0 18px;
+    }
+
+    .hero-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 20px;
+      border-radius:999px;
+      background: rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.20);
+      color: rgba(255,255,255,.96);
+      font-size:13px;
+      font-weight:900;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1{
+      margin:0;
+      font-size: clamp(3.1rem, 8vw, 6.8rem);
+      line-height: .93;
+      letter-spacing: .12em;
+      text-indent: .12em;
+      font-weight: 950;
+      color:#fff;
+      text-shadow: 0 12px 36px rgba(0,0,0,.24);
+    }
+
+    .hero .names{
+      margin-top: 20px;
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+      font-weight: 900;
+      color: rgba(255,255,255,.98);
+    }
+
+    .hero .desc{
+      margin: 18px auto 0;
+      max-width: 58ch;
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: rgba(255,255,255,.93);
+    }
+
+    .hero-pills{
+      margin-top: 28px;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap: 12px;
+    }
+    .pill{
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.96);
+      font-weight: 850;
+      box-shadow: 0 10px 24px rgba(0,0,0,.10);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      white-space:nowrap;
+    }
+
+    /* sections */
+    .section{
+      padding: 12px 0 28px;
+    }
+
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      margin: 0 0 16px;
+      padding: 0 2px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 950;
+      letter-spacing: .06em;
+      color: rgba(255,255,255,.96);
+    }
+    .section-head p{
+      margin:0;
+      max-width: 68ch;
+      color: rgba(255,255,255,.82);
+      font-size: 14px;
+    }
+
+    .glass-grid{
+      display:grid;
+      gap:18px;
+    }
+
+    .glass-panel{
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.20);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(16px) saturate(125%);
+      -webkit-backdrop-filter: blur(16px) saturate(125%);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .glass-panel::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.03) 45%, rgba(255,255,255,.08));
+      pointer-events:none;
+      opacity:.7;
+    }
+
+    .panel-inner{
+      position:relative;
+      padding: 24px;
+    }
+
+    .overview{
+      display:grid;
+      grid-template-columns: 1.3fr .95fr;
+      gap:18px;
+    }
+
+    .note{
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      color:#fff;
+    }
+
+    .note h3{
+      margin:0 0 8px;
+      font-size: 1.15rem;
+    }
+    .note p{
+      margin:0;
+      color: rgba(255,255,255,.84);
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:12px;
+    }
+    .stat{
+      background: rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius: 22px;
+      padding:16px;
+      min-height: 96px;
+      color:#fff;
+    }
+    .stat .label{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      opacity:.74;
+      font-weight:900;
+      margin-bottom:8px;
+    }
+    .stat .value{
+      font-size:17px;
+      font-weight:900;
+      line-height:1.35;
+    }
+
+    .day-card{
+      display:grid;
+      gap:14px;
+    }
+
+    .day-header{
+      padding: 24px 24px 10px;
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      align-items:flex-end;
+      flex-wrap:wrap;
+    }
+    .day-kicker{
+      color: rgba(255,255,255,.72);
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-size:12px;
+      font-weight:900;
+      margin-bottom:4px;
+    }
+    .day-title{
+      margin:0;
+      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      line-height:1.15;
+      font-weight:950;
+      color:#fff;
+    }
+    .day-sub{
+      margin: 10px 0 0;
+      color: rgba(255,255,255,.80);
+      max-width: 70ch;
+      font-size: 14px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.95);
+      font-weight:900;
+      font-size:12px;
+      letter-spacing:.08em;
+      white-space:nowrap;
+    }
+
+    .timeline{
+      display:grid;
+      gap:14px;
+      padding: 0 24px 24px;
+    }
+
+    .stop{
+      display:grid;
+      grid-template-columns: 100px 1fr;
+      gap:14px;
+      padding:18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
+      color:#fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .time{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:flex-start;
+      gap:4px;
+      padding-right:10px;
+      border-right:1px solid rgba(255,255,255,.14);
+      min-height:100%;
+    }
+    .time strong{
+      font-size: 20px;
+      line-height:1;
+      letter-spacing:.03em;
+    }
+    .time span{
+      font-size: 11px;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      opacity:.72;
+      font-weight:900;
+    }
+
+    .stop-content h3{
+      margin:0 0 8px;
+      font-size: 18px;
+      line-height:1.35;
+    }
+    .stop-content p{
+      margin:0;
+      color: rgba(255,255,255,.82);
+    }
+
+    .place{
+      font-weight: 950;
+      color:#fff;
+    }
+
+    .map-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:11px 15px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.16);
+      color:#fff;
+      font-weight:900;
+      font-size:13px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 28px rgba(0,0,0,.12);
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.22);
+      box-shadow: 0 16px 32px rgba(0,0,0,.16);
+    }
+    .btn.primary{
+      background: rgba(255,255,255,.92);
+      color: var(--text-dark);
+      border-color: rgba(255,255,255,.74);
+    }
+
+    .links-grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:18px;
+    }
+    .links-grid .panel-inner{
+      color:#fff;
+    }
+    .links-grid ul{
+      margin:0;
+      padding-left:20px;
+      color: rgba(255,255,255,.86);
+    }
+    .links-grid li{
+      margin:8px 0;
+    }
+    .links-grid a{
+      text-decoration: underline;
+      text-decoration-color: rgba(255,255,255,.48);
+      text-underline-offset: 3px;
+    }
+
+    .footer{
+      padding: 12px 0 54px;
+      text-align:center;
+      color: rgba(255,255,255,.82);
+      font-size: 13px;
+    }
+
+    .reveal{
+      opacity:0;
+      transform: translateY(14px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.show{
+      opacity:1;
+      transform:none;
+    }
+
+    @media (max-width: 920px){
+      .overview,
+      .links-grid{
+        grid-template-columns: 1fr;
+      }
+      .nav{
+        display:none;
+      }
+      .topbar-inner{
+        align-items:flex-start;
+      }
+      .hero-frame{
+        min-height: 720px;
+      }
+    }
+
+    @media (max-width: 640px){
+      .shell{
+        width:min(var(--max), calc(100% - 18px));
+      }
+      .hero{
+        padding-top: 16px;
+      }
+      .hero-frame{
+        min-height: 640px;
+        border-radius: 30px;
+      }
+      .hero-glass{
+        padding: 20px 14px;
+        border-radius: 28px;
+        margin: 0 12px;
+      }
+      .hero h1{
+        font-size: clamp(2.1rem, 11vw, 4rem);
+        letter-spacing:.08em;
+        text-indent:.08em;
+      }
+      .hero-badge{
+        font-size: 11px;
+        letter-spacing:.14em;
+        padding: 10px 14px;
+      }
+      .hero .desc{
+        font-size: 15px;
+      }
+      .hero-pills{
+        gap: 10px;
+      }
+      .pill{
+        font-size: 12px;
+        padding: 10px 14px;
+      }
+      .panel-inner,
+      .day-header,
+      .timeline{
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .stop{
+        grid-template-columns: 1fr;
+      }
+      .time{
+        border-right:0;
+        border-bottom:1px solid rgba(255,255,255,.14);
+        padding-right:0;
+        padding-bottom:10px;
+        flex-direction:row;
+        align-items:baseline;
+        justify-content:flex-start;
+        gap:10px;
+      }
+      .stats{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-<header class="hero">
-<h1>TOKYO BIRTHDAY TRIP</h1>
-<p>2026.07.02 – 2026.07.06</p>
-<p>For His Birthday ❤️</p>
-</header>
+  <div class="page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="eyebrow">Tokyo Birthday Trip</div>
+          <div class="name">Jason ❤️ Nick｜Day 1–Day 2</div>
+          <div class="sub">霧面玻璃風格・手機版優先・可直接部署</div>
+        </div>
+        <nav class="nav">
+          <a href="#overview">Overview</a>
+          <a href="#day1">Day 1</a>
+          <a href="#day2">Day 2</a>
+          <a href="#maps">Maps</a>
+        </nav>
+      </div>
+    </header>
 
-<section>
-<h2>✈️ 航班資訊</h2>
-<ul>
-<li>Jason：BR108 KHH → NRT 07:00–11:45</li>
-<li>男友：CI102 KHH → NRT 08:00–12:20</li>
-<li>回程：CI127 NRT → KHH 18:35–21:40</li>
-</ul>
-</section>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-frame">
+          <div class="hero-glass reveal">
+            <div class="hero-badge">Japan Travel Booklet Style</div>
+            <h1>TOKYO<br>BIRTHDAY TRIP</h1>
+            <div class="names">Jason ❤️ Nick</div>
+            <div class="desc">一趟不趕、不吵、不硬塞的東京生日旅行。早上飛來、晚上散步、白天吃好、夜裡看城市發光。</div>
+            <div class="hero-pills">
+              <div class="pill">2026.07.02 — 2026.07.06</div>
+              <div class="pill">Food • Coffee • Night Views</div>
+              <div class="pill">Mobile Friendly</div>
+              <div class="pill">Google Maps Ready</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<section>
-<h2>🏨 飯店</h2>
-<p>Tosei Hotel Cocone Asakusa Kuramae</p>
-</section>
+      <section class="section" id="overview">
+        <div class="section-head reveal">
+          <div>
+            <h2>Trip Overview</h2>
+            <p>把整趟旅行的節奏先說清楚：抵達、吃飯、咖啡、夜景、晚餐與夜生活，全都按舒服的方式排。</p>
+          </div>
+        </div>
 
-<section>
-<h2>🎆 行程亮點</h2>
-<ul>
-<li>Day 1：藏前散步、美食開局</li>
-<li>Day 2：清澄白河＋銀座購物</li>
-<li>Day 3：橫濱花火</li>
-<li>Day 4：Birthday Eve 和牛晚餐</li>
-<li>Day 5：東京車站伴手禮</li>
-</ul>
-</section>
+        <div class="overview">
+          <article class="glass-panel reveal">
+            <div class="panel-inner note">
+              <h3>這個網站的風格</h3>
+              <p>像一本可以直接翻的日本旅遊手冊。留白多、卡片清楚、資訊乾淨，適合手機看，也適合回味。</p>
+            </div>
+            <div class="panel-inner">
+              <div class="stats">
+                <div class="stat">
+                  <div class="label">Travelers</div>
+                  <div class="value">Jason & Nick</div>
+                </div>
+                <div class="stat">
+                  <div class="label">Style</div>
+                  <div class="value">Frosted Glass</div>
+                </div>
+                <div class="stat">
+                  <div class="label">Focus</div>
+                  <div class="value">Food + Night Views</div>
+                </div>
+                <div class="stat">
+                  <div class="label">Mode</div>
+                  <div class="value">Slow & Smooth</div>
+                </div>
+              </div>
+            </div>
+          </article>
 
-<footer>
-<p>Tokyo • Food • Shopping • Memories</p>
-</footer>
-<script src="script.js"></script>
+          <aside class="glass-panel reveal">
+            <div class="panel-inner">
+              <div class="note">
+                <h3>快速說明</h3>
+                <p>所有卡片都採用霧面玻璃感，讓整個頁面跟你截圖中的介面一致：柔焦、半透明、邊框淡、陰影輕。</p>
+              </div>
+              <div style="height:14px"></div>
+              <div class="note">
+                <h3>後續可擴充</h3>
+                <p>Day 3～Day 5 之後只要照這個結構往下加，就能保持同一個風格，不用重做版型。</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="day1">
+        <article class="glass-panel day-card reveal">
+          <div class="day-header">
+            <div>
+              <div class="day-kicker">Day 1 ｜ Arrival in Tokyo</div>
+              <h2 class="day-title">抵達成田後，先吃蕎麥麵、進城、入住、晚餐、夜景散步。</h2>
+              <p class="day-sub">這一天的節奏很簡單：吃好、走順、看夜景。不要硬衝，旅行才會有好心情。</p>
+            </div>
+            <div class="badge">Day 1 Complete Route</div>
+          </div>
+
+          <div class="timeline">
+            <div class="stop">
+              <div class="time"><strong>11:45</strong><span>Jason Arrive</span></div>
+              <div class="stop-content">
+                <h3>✈️ Jason 抵達成田機場</h3>
+                <p>BR108｜KHH → NRT。先落地、先集合、先把行李與心情都放穩。</p>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>12:20</strong><span>Nick Arrive</span></div>
+              <div class="stop-content">
+                <h3>✈️ Nick 抵達成田機場</h3>
+                <p>CI102｜KHH → NRT。兩人都到齊後，就正式開始東京生日旅行。</p>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>13:00</strong><span>Lunch</span></div>
+              <div class="stop-content">
+                <h3>🍜 <span class="place">信州蕎麥麵 Soji坊 成田國際機場第２Ｔ店</span></h3>
+                <p>第一餐先在機場解決，熱騰騰的蕎麥麵最適合把旅行模式打開。</p>
+                <div class="map-row">
+                  <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E4%BF%A1%E5%B7%9E%E8%95%8E%E9%BA%A5%E9%BA%B5%20Soji%E5%9D%8A%20%E6%88%90%E7%94%B0%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4%E7%AC%AC%EF%BC%92%EF%BC%B4%E5%BA%97" target="_blank" rel="noopener">Open in Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>14:00</strong><span>Transfer</span></div>
+              <div class="stop-content">
+                <h3>🚆 搭乘 Skyliner 前往上野站</h3>
+                <p>從成田直接進城，把移動時間縮短，保留體力給晚上散步與吃飯。</p>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>15:00</strong><span>Check In</span></div>
+              <div class="stop-content">
+                <h3>🏨 <span class="place">Tosei Hotel Cocone Asakusa Kuramae</span></h3>
+                <p>入住後整理一下行李、補個水、喘口氣，旅程基地正式啟用。</p>
+                <div class="map-row">
+                  <a class="btn primary" href="https://maps.app.goo.gl/j6277uUyZcDsDYKr9" target="_blank" rel="noopener">Open in Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>18:00</strong><span>Dinner</span></div>
+              <div class="stop-content">
+                <h3>🍔 <span class="place">Bugsy’s Hideout</span></h3>
+                <p>第一晚的正式晚餐，大口吃肉、舒服聊天，把飛行疲勞一次補回來。</p>
+                <div class="map-row">
+                  <a class="btn primary" href="https://maps.app.goo.gl/zdXpsFpiFy2v6wU9A" target="_blank" rel="noopener">Open in Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>20:00</strong><span>Night Walk</span></div>
+              <div class="stop-content">
+                <h3>🌃 晴空塔附近散步 → 淺草雷門夜景</h3>
+                <p>晚上才是東京真正開始呼吸的時候。夜裡的雷門比白天更適合拍照，也更有情調。</p>
+                <div class="map-row">
+                  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tokyo+Skytree" target="_blank" rel="noopener">Tokyo Skytree</a>
+                  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kaminarimon" target="_blank" rel="noopener">Kaminarimon</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="day2">
+        <article class="glass-panel day-card reveal">
+          <div class="day-header">
+            <div>
+              <div class="day-kicker">Day 2 ｜ A Slow Day in Tokyo</div>
+              <h2 class="day-title">睡到中午、吃壽喜燒、喝咖啡、炸天婦羅、再把東京夜晚玩一輪。</h2>
+              <p class="day-sub">第二天走的是「慢慢來但每一餐都很可以」的路線，適合你們這種美食戰士＋散步聊天型組合。</p>
+            </div>
+            <div class="badge">Food & Nightlife Route</div>
+          </div>
+
+          <div class="timeline">
+            <div class="stop">
+              <div class="time"><strong>12:00+</strong><span>Brunch</span></div>
+              <div class="stop-content">
+                <h3>🥩 <span class="place">今半別館</span></h3>
+                <p>睡到自然醒後再出發，用一餐漂亮的壽喜燒當作第二天的開場白。</p>
+                <div class="map-row">
+                  <a class="btn primary" href="https://maps.app.goo.gl/aGYTa19eS4mQdMvMA" target="_blank" rel="noopener">Open in Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>14:30</strong><span>Coffee</span></div>
+              <div class="stop-content">
+                <h3>☕ <span class="place">FUGLEN ASAKUSA</span></h3>
+                <p>咖啡、放空、聊天，讓午後慢慢發生。東京的美感常常藏在這種不急的時刻裡。</p>
+                <div class="map-row">
+                  <a class="btn primary" href="https://maps.app.goo.gl/Dwhtbyt1VpouYMpPA" target="_blank" rel="noopener">Open in Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>18:30</strong><span>Dinner</span></div>
+              <div class="stop-content">
+                <h3>🍤 <span class="place">深町 てんぷら深町</span></h3>
+                <p>晚上到東京車站／銀座一帶吃炸天婦羅，感受職人手藝的細膩與節奏。</p>
+                <div class="map-row">
+                  <a class="btn primary" href="https://maps.app.goo.gl/SHTWq3HynsmNn3KA8" target="_blank" rel="noopener">Open in Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>22:00</strong><span>Nightlife</span></div>
+              <div class="stop-content">
+                <h3>🌙 <span class="place">BodyBreath!</span></h3>
+                <p>夜生活安排在最後，讓第二天從一頓好餐、幾杯飲品與東京夜色中收尾。</p>
+                <div class="map-row">
+                  <a class="btn primary" href="https://maps.app.goo.gl/B5eEihh6iKyTnajbA" target="_blank" rel="noopener">Open in Google Maps</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="maps">
+        <div class="section-head reveal">
+          <div>
+            <h2>Maps Quick Links</h2>
+            <p>把最常點的地點先集中起來。之後要加 Day 3～Day 5，也可以照這個格式一路擴充下去。</p>
+          </div>
+        </div>
+
+        <div class="links-grid">
+          <article class="glass-panel reveal">
+            <div class="panel-inner">
+              <div class="badge">Day 1</div>
+              <ul>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=%E4%BF%A1%E5%B7%9E%E8%95%8E%E9%BA%A5%E9%BA%B5%20Soji%E5%9D%8A%20%E6%88%90%E7%94%B0%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4%E7%AC%AC%EF%BC%92%EF%BC%B4%E5%BA%97" target="_blank" rel="noopener">信州蕎麥麵 Soji坊 成田國際機場第２Ｔ店</a></li>
+                <li><a href="https://maps.app.goo.gl/j6277uUyZcDsDYKr9" target="_blank" rel="noopener">Tosei Hotel Cocone Asakusa Kuramae</a></li>
+                <li><a href="https://maps.app.goo.gl/zdXpsFpiFy2v6wU9A" target="_blank" rel="noopener">Bugsy’s Hideout</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Tokyo+Skytree" target="_blank" rel="noopener">Tokyo Skytree</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Kaminarimon" target="_blank" rel="noopener">Kaminarimon</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="glass-panel reveal">
+            <div class="panel-inner">
+              <div class="badge">Day 2</div>
+              <ul>
+                <li><a href="https://maps.app.goo.gl/aGYTa19eS4mQdMvMA" target="_blank" rel="noopener">今半別館</a></li>
+                <li><a href="https://maps.app.goo.gl/Dwhtbyt1VpouYMpPA" target="_blank" rel="noopener">FUGLEN ASAKUSA</a></li>
+                <li><a href="https://maps.app.goo.gl/SHTWq3HynsmNn3KA8" target="_blank" rel="noopener">深町 てんぷら深町</a></li>
+                <li><a href="https://maps.app.goo.gl/B5eEihh6iKyTnajbA" target="_blank" rel="noopener">BodyBreath!</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Tokyo+Station" target="_blank" rel="noopener">東京車站</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Ginza" target="_blank" rel="noopener">銀座</a></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="footer">
+        Tokyo Birthday Trip 2026｜Jason ❤️ Nick｜Frosted Glass Edition
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
