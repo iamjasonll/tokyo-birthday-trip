@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>TOKYO BIRTHDAY TRIP｜Jason & Nick</title>
-  <meta name="description" content="Jason & Nick 的東京生日旅行手冊，採用霧面玻璃風格介面，支援手機版與 Google Maps 連結。" />
+  <meta name="description" content="Jason & Nick 的東京生日旅行手冊，五天完整行程，霧面玻璃風格介面，支援手機版與 Google Maps 連結。" />
   <style>
     :root{
       --bg:#f4ede3;
@@ -36,8 +36,10 @@
       font-family:-apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
       color:var(--text);
       background:
-        linear-gradient(180deg, rgba(19,15,13,.42), rgba(19,15,13,.58)),
-        url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=80") center/cover fixed no-repeat;
+        linear-gradient(165deg, rgba(20,16,32,.62), rgba(15,28,54,.72)),
+        url("https://images.unsplash.com/photo-1716220902614-cbe6d1d9af09?auto=format&fit=crop&w=2000&q=80") center/cover fixed no-repeat,
+        linear-gradient(160deg, #2d1b4e 0%, #1a1a3a 45%, #0f2847 100%);
+      background-blend-mode: normal;
       min-height:100vh;
       line-height:1.75;
       overflow-x:hidden;
@@ -121,14 +123,14 @@
     .nav{
       display:flex;
       flex-wrap:wrap;
-      gap:10px;
+      gap:8px;
       justify-content:flex-end;
     }
     .nav a{
       color:rgba(78,58,42,.92);
       font-weight:900;
-      font-size:14px;
-      padding:13px 19px;
+      font-size:13px;
+      padding:11px 15px;
       border-radius:999px;
       background: rgba(255,255,255,.66);
       border:1px solid rgba(255,255,255,.56);
@@ -158,8 +160,9 @@
       box-shadow: var(--shadow);
       border:1px solid rgba(255,255,255,.18);
       background:
-        linear-gradient(180deg, rgba(0,0,0,.16), rgba(0,0,0,.45)),
-        url("https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=2000&q=80") center/cover no-repeat;
+        linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.50)),
+        url("https://images.unsplash.com/photo-1716220902614-cbe6d1d9af09?auto=format&fit=crop&w=2000&q=80") center/cover no-repeat,
+        linear-gradient(140deg, #ee5a9f 0%, #764ba2 50%, #4facfe 100%);
     }
 
     .hero-glass{
@@ -346,7 +349,7 @@
 
     .day-card{
       display:grid;
-      gap:14px;
+      gap:0;
     }
 
     .day-header{
@@ -394,10 +397,102 @@
       white-space:nowrap;
     }
 
+    /* ── day banner photo ── */
+    .day-banner{
+      position:relative;
+      height: 320px;
+      background-size:cover;
+      background-position:center;
+      margin: 14px 18px;
+      border-radius: 26px;
+      overflow:hidden;
+      box-shadow: inset 0 -60px 60px rgba(0,0,0,.22);
+    }
+    .day-banner::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.06) 0%, rgba(0,0,0,.32) 100%),
+        linear-gradient(135deg, rgba(255,255,255,.08), transparent 50%);
+      border-radius: inherit;
+    }
+    .day-banner .banner-label{
+      position:absolute;
+      bottom:18px;
+      left:20px;
+      z-index:2;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 18px;
+      border-radius:999px;
+      background: rgba(0,0,0,.38);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border:1px solid rgba(255,255,255,.18);
+      color:#fff;
+      font-size:13px;
+      font-weight:900;
+      letter-spacing:.06em;
+    }
+    .day-banner .banner-label-right{
+      position:absolute;
+      bottom:18px;
+      right:20px;
+      z-index:2;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 18px;
+      border-radius:999px;
+      background: rgba(255,255,255,.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border:1px solid rgba(255,255,255,.22);
+      color:#fff;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+    }
+
+    /* banner per day — each: real photo on top, saturated gradient as guaranteed fallback */
+    .day1-banner{ background:
+        url("https://images.unsplash.com/photo-1716220902614-cbe6d1d9af09?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat,
+        linear-gradient(135deg, #ffb347, #ff6b6b, #ee5a9f); }
+    .day2-banner{ background:
+        url("https://images.unsplash.com/photo-1716220902614-cbe6d1d9af09?auto=format&fit=crop&w=1600&q=80") center 30%/cover no-repeat,
+        linear-gradient(135deg, #667eea, #764ba2, #f093fb); }
+    .day3-banner{ background:
+        url("https://images.unsplash.com/photo-1716220902614-cbe6d1d9af09?auto=format&fit=crop&w=1600&q=80") center 60%/cover no-repeat,
+        linear-gradient(135deg, #43e97b, #38f9d7, #4facfe); }
+    .day4-banner{ background:
+        url("https://images.unsplash.com/photo-1716220902614-cbe6d1d9af09?auto=format&fit=crop&w=1600&q=80") center 45%/cover no-repeat,
+        linear-gradient(135deg, #fa709a, #fee140, #ff9a76); }
+    .day5-banner{ background:
+        url("https://images.unsplash.com/photo-1716220902614-cbe6d1d9af09?auto=format&fit=crop&w=1600&q=80") center 70%/cover no-repeat,
+        linear-gradient(135deg, #a18cd1, #fbc2eb, #f6d365); }
+
+    /* ── section colorful dividers ── */
+    .section-divider{
+      height: 6px;
+      border-radius:999px;
+      margin: 8px auto 8px;
+      width: 80%;
+      max-width: 600px;
+      opacity:.6;
+    }
+    .divider-1{ background: linear-gradient(90deg, #ffb347, #ff6b6b, #ee5a9f); }
+    .divider-2{ background: linear-gradient(90deg, #667eea, #764ba2, #f093fb); }
+    .divider-3{ background: linear-gradient(90deg, #43e97b, #38f9d7, #4facfe); }
+    .divider-4{ background: linear-gradient(90deg, #fa709a, #fee140, #ff9a76); }
+    .divider-5{ background: linear-gradient(90deg, #a18cd1, #fbc2eb, #f6d365); }
+
     .timeline{
       display:grid;
       gap:14px;
-      padding: 0 24px 24px;
+      padding: 14px 24px 24px;
     }
 
     .stop{
@@ -487,9 +582,40 @@
       border-color: rgba(255,255,255,.74);
     }
 
+    /* sub-stops for complex days */
+    .sub-stops{
+      display:grid;
+      gap:10px;
+      margin-top:12px;
+    }
+    .sub-stop{
+      padding:14px 16px;
+      border-radius:18px;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .sub-stop h4{
+      margin:0 0 6px;
+      font-size:15px;
+      font-weight:900;
+      color:#fff;
+    }
+    .sub-stop .map-row{
+      margin-top:8px;
+    }
+
+    .area-label{
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-weight:900;
+      color: rgba(255,255,255,.56);
+      margin-bottom:6px;
+    }
+
     .links-grid{
       display:grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap:18px;
     }
     .links-grid .panel-inner{
@@ -526,9 +652,15 @@
       transform:none;
     }
 
+    /* day color accents */
+    .day1-accent .day-kicker { color: rgba(255,214,160,.88); }
+    .day2-accent .day-kicker { color: rgba(160,220,255,.88); }
+    .day3-accent .day-kicker { color: rgba(190,255,190,.88); }
+    .day4-accent .day-kicker { color: rgba(255,180,220,.88); }
+    .day5-accent .day-kicker { color: rgba(255,240,160,.88); }
+
     @media (max-width: 920px){
-      .overview,
-      .links-grid{
+      .overview{
         grid-template-columns: 1fr;
       }
       .nav{
@@ -539,6 +671,10 @@
       }
       .hero-frame{
         min-height: 720px;
+      }
+      .day-banner{
+        height: 260px;
+        margin: 12px 14px;
       }
     }
 
@@ -600,6 +736,26 @@
       .stats{
         grid-template-columns:1fr;
       }
+      .links-grid{
+        grid-template-columns: 1fr;
+      }
+      .day-banner{
+        height: 200px;
+        margin: 10px 10px;
+        border-radius: 20px;
+      }
+      .day-banner .banner-label{
+        font-size:11px;
+        padding:8px 14px;
+        bottom:12px;
+        left:14px;
+      }
+      .day-banner .banner-label-right{
+        font-size:10px;
+        padding:7px 12px;
+        bottom:12px;
+        right:14px;
+      }
     }
   </style>
 </head>
@@ -608,14 +764,17 @@
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
-          <div class="eyebrow">Tokyo Birthday Trip</div>
-          <div class="name">Jason ❤️ Nick｜Day 1–Day 2</div>
-          <div class="sub">霧面玻璃風格・手機版優先・可直接部署</div>
+          <div class="eyebrow">Tokyo Birthday Trip 2026</div>
+          <div class="name">Jason ❤️ Nick｜Day 1–5</div>
+          <div class="sub">2026.07.02 — 07.06・五天完整行程</div>
         </div>
         <nav class="nav">
           <a href="#overview">Overview</a>
           <a href="#day1">Day 1</a>
           <a href="#day2">Day 2</a>
+          <a href="#day3">Day 3</a>
+          <a href="#day4">Day 4</a>
+          <a href="#day5">Day 5</a>
           <a href="#maps">Maps</a>
         </nav>
       </div>
@@ -625,33 +784,35 @@
       <section class="hero">
         <div class="hero-frame">
           <div class="hero-glass reveal">
-            <div class="hero-badge">Japan Travel Booklet Style</div>
-            <h1>TOKYO<br>BIRTHDAY TRIP</h1>
+            <div class="hero-badge">✈️ 2026 · Tokyo Birthday Trip</div>
+            <h1>TOKYO<br>BIRTHDAY<br>TRIP</h1>
             <div class="names">Jason ❤️ Nick</div>
             <div class="desc">一趟不趕、不吵、不硬塞的東京生日旅行。早上飛來、晚上散步、白天吃好、夜裡看城市發光。</div>
             <div class="hero-pills">
               <div class="pill">2026.07.02 — 2026.07.06</div>
-              <div class="pill">Food • Coffee • Night Views</div>
-              <div class="pill">Mobile Friendly</div>
+              <div class="pill">5 Days · 4 Nights</div>
+              <div class="pill">Food · Coffee · Night Views</div>
+              <div class="pill">花火・橫濱・澀谷</div>
               <div class="pill">Google Maps Ready</div>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- ═══════════════ OVERVIEW ═══════════════ -->
       <section class="section" id="overview">
         <div class="section-head reveal">
           <div>
             <h2>Trip Overview</h2>
-            <p>把整趟旅行的節奏先說清楚：抵達、吃飯、咖啡、夜景、晚餐與夜生活，全都按舒服的方式排。</p>
+            <p>把整趟旅行的節奏先說清楚：抵達、吃飯、咖啡、花火、夜景與夜生活，全都按舒服的方式排。</p>
           </div>
         </div>
 
         <div class="overview">
           <article class="glass-panel reveal">
             <div class="panel-inner note">
-              <h3>這個網站的風格</h3>
-              <p>像一本可以直接翻的日本旅遊手冊。留白多、卡片清楚、資訊乾淨，適合手機看，也適合回味。</p>
+              <h3>旅行主軸</h3>
+              <p>睡到自然醒、出門吃好、下午咖啡、傍晚散步、晚上享受——五天都走這個節奏，不勉強、不趕行程。</p>
             </div>
             <div class="panel-inner">
               <div class="stats">
@@ -660,15 +821,15 @@
                   <div class="value">Jason & Nick</div>
                 </div>
                 <div class="stat">
-                  <div class="label">Style</div>
-                  <div class="value">Frosted Glass</div>
+                  <div class="label">Nights</div>
+                  <div class="value">4 nights · Asakusa</div>
                 </div>
                 <div class="stat">
-                  <div class="label">Focus</div>
-                  <div class="value">Food + Night Views</div>
+                  <div class="label">Highlights</div>
+                  <div class="value">花火・Starbucks Roastery・今半</div>
                 </div>
                 <div class="stat">
-                  <div class="label">Mode</div>
+                  <div class="label">Vibe</div>
                   <div class="value">Slow & Smooth</div>
                 </div>
               </div>
@@ -678,28 +839,36 @@
           <aside class="glass-panel reveal">
             <div class="panel-inner">
               <div class="note">
-                <h3>快速說明</h3>
-                <p>所有卡片都採用霧面玻璃感，讓整個頁面跟你截圖中的介面一致：柔焦、半透明、邊框淡、陰影輕。</p>
+                <h3>🏨 住宿基地</h3>
+                <p>Tosei Hotel Cocone Asakusa Kuramae — 全程四晚都住這裡，淺草蔵前，出入方便，退房後行李可寄放。</p>
               </div>
               <div style="height:14px"></div>
               <div class="note">
-                <h3>後續可擴充</h3>
-                <p>Day 3～Day 5 之後只要照這個結構往下加，就能保持同一個風格，不用重做版型。</p>
+                <h3>✈️ 回程航班</h3>
+                <p>CI0127 NRT → KHH｜18:35 起飛 21:40 抵達高雄。最後一天需在 16:30 前抵達成田第二航廈。</p>
               </div>
             </div>
           </aside>
         </div>
       </section>
 
+      <div class="section-divider divider-1 reveal"></div>
+
+      <!-- ═══════════════ DAY 1 ═══════════════ -->
       <section class="section" id="day1">
-        <article class="glass-panel day-card reveal">
+        <article class="glass-panel day-card day1-accent reveal">
           <div class="day-header">
             <div>
-              <div class="day-kicker">Day 1 ｜ Arrival in Tokyo</div>
-              <h2 class="day-title">抵達成田後，先吃蕎麥麵、進城、入住、晚餐、夜景散步。</h2>
+              <div class="day-kicker">Day 1 ｜ 07.02 Wed ｜ Arrival in Tokyo</div>
+              <h2 class="day-title">抵達成田後，先吃蕎麥麵、搭 Skyliner 進城、入住、晚餐、夜景散步。</h2>
               <p class="day-sub">這一天的節奏很簡單：吃好、走順、看夜景。不要硬衝，旅行才會有好心情。</p>
             </div>
-            <div class="badge">Day 1 Complete Route</div>
+            <div class="badge">Day 1 · Arrival Route</div>
+          </div>
+
+          <div class="day-banner day1-banner">
+            <div class="banner-label">📸 Tokyo Tower at Dusk</div>
+            <div class="banner-label-right">07.02 Wed</div>
           </div>
 
           <div class="timeline">
@@ -725,7 +894,7 @@
                 <h3>🍜 <span class="place">信州蕎麥麵 Soji坊 成田國際機場第２Ｔ店</span></h3>
                 <p>第一餐先在機場解決，熱騰騰的蕎麥麵最適合把旅行模式打開。</p>
                 <div class="map-row">
-                  <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E4%BF%A1%E5%B7%9E%E8%95%8E%E9%BA%A5%E9%BA%B5%20Soji%E5%9D%8A%20%E6%88%90%E7%94%B0%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4%E7%AC%AC%EF%BC%92%EF%BC%B4%E5%BA%97" target="_blank" rel="noopener">Open in Google Maps</a>
+                  <a class="btn primary" href="https://maps.app.goo.gl/DBctqQuZ7dFBX7E8A" target="_blank" rel="noopener">Open in Google Maps</a>
                 </div>
               </div>
             </div>
@@ -752,7 +921,7 @@
             <div class="stop">
               <div class="time"><strong>18:00</strong><span>Dinner</span></div>
               <div class="stop-content">
-                <h3>🍔 <span class="place">Bugsy’s Hideout</span></h3>
+                <h3>🍔 <span class="place">Bugsy's Hideout</span></h3>
                 <p>第一晚的正式晚餐，大口吃肉、舒服聊天，把飛行疲勞一次補回來。</p>
                 <div class="map-row">
                   <a class="btn primary" href="https://maps.app.goo.gl/zdXpsFpiFy2v6wU9A" target="_blank" rel="noopener">Open in Google Maps</a>
@@ -767,7 +936,7 @@
                 <p>晚上才是東京真正開始呼吸的時候。夜裡的雷門比白天更適合拍照，也更有情調。</p>
                 <div class="map-row">
                   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tokyo+Skytree" target="_blank" rel="noopener">Tokyo Skytree</a>
-                  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kaminarimon" target="_blank" rel="noopener">Kaminarimon</a>
+                  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kaminarimon+Asakusa" target="_blank" rel="noopener">雷門 Kaminarimon</a>
                 </div>
               </div>
             </div>
@@ -775,15 +944,23 @@
         </article>
       </section>
 
+      <div class="section-divider divider-2 reveal"></div>
+
+      <!-- ═══════════════ DAY 2 ═══════════════ -->
       <section class="section" id="day2">
-        <article class="glass-panel day-card reveal">
+        <article class="glass-panel day-card day2-accent reveal">
           <div class="day-header">
             <div>
-              <div class="day-kicker">Day 2 ｜ A Slow Day in Tokyo</div>
+              <div class="day-kicker">Day 2 ｜ 07.03 Thu ｜ A Slow Day in Tokyo</div>
               <h2 class="day-title">睡到中午、吃壽喜燒、喝咖啡、炸天婦羅、再把東京夜晚玩一輪。</h2>
               <p class="day-sub">第二天走的是「慢慢來但每一餐都很可以」的路線，適合你們這種美食戰士＋散步聊天型組合。</p>
             </div>
-            <div class="badge">Food & Nightlife Route</div>
+            <div class="badge">Day 2 · Food & Nightlife</div>
+          </div>
+
+          <div class="day-banner day2-banner">
+            <div class="banner-label">📸 Tokyo Food Scene</div>
+            <div class="banner-label-right">07.03 Thu</div>
           </div>
 
           <div class="timeline">
@@ -834,38 +1011,405 @@
         </article>
       </section>
 
+      <div class="section-divider divider-3 reveal"></div>
+
+      <!-- ═══════════════ DAY 3 ═══════════════ -->
+      <section class="section" id="day3">
+        <article class="glass-panel day-card day3-accent reveal">
+          <div class="day-header">
+            <div>
+              <div class="day-kicker">Day 3 ｜ 07.04 Fri ｜ Roastery & Yokohama Fireworks</div>
+              <h2 class="day-title">飯店樓下午餐、重溫星巴克烘焙工坊、橫濱夜間花火大會。</h2>
+              <p class="day-sub">今天有重頭戲——兩人第一次去東京就造訪的 Starbucks Roastery，還有橫濱的夜花火，這一晚不會忘。</p>
+            </div>
+            <div class="badge">Day 3 · Fireworks Night</div>
+          </div>
+
+          <div class="day-banner day3-banner">
+            <div class="banner-label">📸 Yokohama Waterfront</div>
+            <div class="banner-label-right">07.04 Fri</div>
+          </div>
+
+          <div class="timeline">
+            <div class="stop">
+              <div class="time"><strong>12:00</strong><span>Lunch</span></div>
+              <div class="stop-content">
+                <h3>☕ <span class="place">珈琲館 トーセイホテルココネ浅草蔵前店</span></h3>
+                <p>不用出門，直接在飯店一樓用午餐，輕鬆展開第三天。</p>
+                <div class="map-row">
+                  <a class="btn primary" href="https://maps.app.goo.gl/2cQmx3HYavPUF7iH9" target="_blank" rel="noopener">Open in Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>14:00</strong><span>Afternoon</span></div>
+              <div class="stop-content">
+                <h3>☕ <span class="place">STARBUCKS RESERVE® ROASTERY TOKYO</span></h3>
+                <p>重溫兩個人第一次來東京的地點。三層樓的烘焙工坊、手工飲品與記憶一起喝下去，這次更好喝。</p>
+                <div class="map-row">
+                  <a class="btn primary" href="https://maps.app.goo.gl/CTUrFLNZEWW7PoXd7" target="_blank" rel="noopener">Open in Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>18:00</strong><span>Transfer</span></div>
+              <div class="stop-content">
+                <h3>🚆 前往橫濱</h3>
+                <p>從中目黑或澀谷搭乘往橫濱的列車，提前到場卡位，花火夜晚需要好位置。</p>
+                <div class="map-row">
+                  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Yokohama+Station" target="_blank" rel="noopener">橫濱站</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>19:30</strong><span>🎆 Fireworks</span></div>
+              <div class="stop-content">
+                <h3>🎆 <span class="place">橫濱夜花火</span></h3>
+                <p>今天的重頭戲。夜空、海港、煙火，配上旁邊的人——這種畫面只在旅行裡才有。</p>
+                <div class="map-row">
+                  <a class="btn primary" href="https://maps.app.goo.gl/df1zLURoCZ6rbCrMA" target="_blank" rel="noopener">Open in Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>22:00</strong><span>Return</span></div>
+              <div class="stop-content">
+                <h3>🏠 回飯店休息</h3>
+                <p>花火結束後搭車回淺草，帶著一整夜的煙火餘韻睡覺。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="section-divider divider-4 reveal"></div>
+
+      <!-- ═══════════════ DAY 4 ═══════════════ -->
+      <section class="section" id="day4">
+        <article class="glass-panel day-card day4-accent reveal">
+          <div class="day-header">
+            <div>
+              <div class="day-kicker">Day 4 ｜ 07.05 Sat ｜ Shibuya · Harajuku · Shinjuku</div>
+              <h2 class="day-title">新宿、原宿、表參道、澀谷、池袋——一天把東京最熱鬧的地段全走一遍。</h2>
+              <p class="day-sub">今天是範圍最廣的一天，咖啡館、和牛咖哩、抹茶、保養品、涮涮鍋，行程隨意但每個點都值得。</p>
+            </div>
+            <div class="badge">Day 4 · City Crawl</div>
+          </div>
+
+          <div class="day-banner day4-banner">
+            <div class="banner-label">📸 Shibuya Crossing</div>
+            <div class="banner-label-right">07.05 Sat</div>
+          </div>
+
+          <div class="timeline">
+            <div class="stop">
+              <div class="time"><strong>12:00</strong><span>Wake Up</span></div>
+              <div class="stop-content">
+                <h3>😴 又是一個睡到中午的節奏</h3>
+                <p>出發前先吃個東西、整裝，今天是體力消耗最大的一天，精神要好。</p>
+              </div>
+            </div>
+
+            <!-- 澀谷 -->
+            <div class="stop">
+              <div class="time"><strong>13:00</strong><span>Shibuya</span></div>
+              <div class="stop-content">
+                <div class="area-label">📍 澀谷 Shibuya</div>
+                <div class="sub-stops">
+                  <div class="sub-stop">
+                    <h4>🥩 Steak Rice & Curry Restaurant センタービーフ渋谷店</h4>
+                    <p style="color:rgba(255,255,255,.78);font-size:14px;margin:0">和牛咖哩飯，澀谷午餐首選。</p>
+                    <div class="map-row">
+                      <a class="btn primary" href="https://maps.app.goo.gl/q86uX1AJXekwzPHZA" target="_blank" rel="noopener">Google Maps</a>
+                    </div>
+                  </div>
+                  <div class="sub-stop">
+                    <h4>🎵 EDW yellow Shibuya yellow 渋谷</h4>
+                    <p style="color:rgba(255,255,255,.78);font-size:14px;margin:0">澀谷的音樂場景，隨意探索。</p>
+                    <div class="map-row">
+                      <a class="btn primary" href="https://maps.app.goo.gl/1NTou4oj7tF1ao3N7" target="_blank" rel="noopener">Google Maps</a>
+                    </div>
+                  </div>
+                  <div class="sub-stop">
+                    <h4>🍱 豬排丼屋 瑞兆 かつどん屋 瑞兆</h4>
+                    <p style="color:rgba(255,255,255,.78);font-size:14px;margin:0">澀谷的豬排丼，備選或加餐用。</p>
+                    <div class="map-row">
+                      <a class="btn primary" href="https://maps.app.goo.gl/sWzPg2dbMTerpRHW7" target="_blank" rel="noopener">Google Maps</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 原宿/表參道 -->
+            <div class="stop">
+              <div class="time"><strong>15:00</strong><span>Omotesando</span></div>
+              <div class="stop-content">
+                <div class="area-label">📍 原宿・表參道 Harajuku / Omotesando</div>
+                <div class="sub-stops">
+                  <div class="sub-stop">
+                    <h4>🍵 THE MATCHA TOKYO 表参道</h4>
+                    <p style="color:rgba(255,255,255,.78);font-size:14px;margin:0">抹茶飲品，表參道午後的好選擇。</p>
+                    <div class="map-row">
+                      <a class="btn primary" href="https://maps.app.goo.gl/q5zreBPhz9c5JhD37" target="_blank" rel="noopener">Google Maps</a>
+                    </div>
+                  </div>
+                  <div class="sub-stop">
+                    <h4>🧴 SHIRO 表参道本店</h4>
+                    <p style="color:rgba(255,255,255,.78);font-size:14px;margin:0">日本保養品牌，帶點好東西回台灣。</p>
+                    <div class="map-row">
+                      <a class="btn primary" href="https://maps.app.goo.gl/pckxZ56TFXHQwbVx7" target="_blank" rel="noopener">Google Maps</a>
+                    </div>
+                  </div>
+                  <div class="sub-stop">
+                    <h4>🍖 しゃぶしゃぶ 山笑ふ 表参道店</h4>
+                    <p style="color:rgba(255,255,255,.78);font-size:14px;margin:0">表參道的高質感涮涮鍋，適合晚餐備選。</p>
+                    <div class="map-row">
+                      <a class="btn primary" href="https://maps.app.goo.gl/WTVxtbqfK8BbhXE26" target="_blank" rel="noopener">Google Maps</a>
+                    </div>
+                  </div>
+                  <div class="sub-stop">
+                    <h4>🍰 Sweet Check</h4>
+                    <p style="color:rgba(255,255,255,.78);font-size:14px;margin:0">甜點補給站，走累了就進去坐一下。</p>
+                    <div class="map-row">
+                      <a class="btn primary" href="https://maps.app.goo.gl/2znoJwsrgH29niPE8" target="_blank" rel="noopener">Google Maps</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 新宿 -->
+            <div class="stop">
+              <div class="time"><strong>17:00</strong><span>Shinjuku</span></div>
+              <div class="stop-content">
+                <div class="area-label">📍 新宿 Shinjuku</div>
+                <div class="sub-stops">
+                  <div class="sub-stop">
+                    <h4>☕ AALIYA COFFEE ROASTERS</h4>
+                    <p style="color:rgba(255,255,255,.78);font-size:14px;margin:0">新宿的精品咖啡館選項之一。</p>
+                    <div class="map-row">
+                      <a class="btn primary" href="https://maps.app.goo.gl/TFzA47d71UyG71Cg6" target="_blank" rel="noopener">Google Maps</a>
+                    </div>
+                  </div>
+                  <div class="sub-stop">
+                    <h4>☕ VERVE COFFEE ROASTERS NEWoMan SHINJUKU</h4>
+                    <p style="color:rgba(255,255,255,.78);font-size:14px;margin:0">加州精品咖啡品牌，新宿南口 NEWoMan 內。</p>
+                    <div class="map-row">
+                      <a class="btn primary" href="https://maps.app.goo.gl/rSiKjgNW4nXE5CET6" target="_blank" rel="noopener">Google Maps</a>
+                    </div>
+                  </div>
+                  <div class="sub-stop">
+                    <h4>☕ CAFE AALIYA</h4>
+                    <p style="color:rgba(255,255,255,.78);font-size:14px;margin:0">AALIYA 系列的另一個據點，順路可探。</p>
+                    <div class="map-row">
+                      <a class="btn primary" href="https://maps.app.goo.gl/iugWXeDHakGj9o4c8" target="_blank" rel="noopener">Google Maps</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 池袋 -->
+            <div class="stop">
+              <div class="time"><strong>19:00</strong><span>Ikebukuro</span></div>
+              <div class="stop-content">
+                <div class="area-label">📍 池袋 Ikebukuro</div>
+                <div class="sub-stops">
+                  <div class="sub-stop">
+                    <h4>🍜 Midoen Ikebukuro hanare 味道苑 池袋はなれ店</h4>
+                    <p style="color:rgba(255,255,255,.78);font-size:14px;margin:0">池袋的晚餐選項，走到哪就在哪吃飽。</p>
+                    <div class="map-row">
+                      <a class="btn primary" href="https://maps.app.goo.gl/X2GBK2wFWKdyrxrGA" target="_blank" rel="noopener">Google Maps</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>Late</strong><span>Free Time</span></div>
+              <div class="stop-content">
+                <h3>🌃 剩下行程隨意</h3>
+                <p>今天安排夠滿，剩下就看心情。想繼續逛就逛，想回飯店就回，旅行要開心。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="section-divider divider-5 reveal"></div>
+
+      <!-- ═══════════════ DAY 5 ═══════════════ -->
+      <section class="section" id="day5">
+        <article class="glass-panel day-card day5-accent reveal">
+          <div class="day-header">
+            <div>
+              <div class="day-kicker">Day 5 ｜ 07.06 Sun ｜ Last Morning & Departure</div>
+              <h2 class="day-title">睡到飽、12點退房、最後逛雷門商店街、16:30 抵達成田享受貴賓室。</h2>
+              <p class="day-sub">最後一天不趕行程，用自己的步調結束這趟旅行。帶著滿滿的回憶搭上 CI0127 飛回高雄。</p>
+            </div>
+            <div class="badge">Day 5 · Departure Day</div>
+          </div>
+
+          <div class="day-banner day5-banner">
+            <div class="banner-label">📸 Sensō-ji · Last Morning</div>
+            <div class="banner-label-right">07.06 Sun</div>
+          </div>
+
+          <div class="timeline">
+            <div class="stop">
+              <div class="time"><strong>12:00</strong><span>Late Check-Out</span></div>
+              <div class="stop-content">
+                <h3>🏨 延遲退房至 12:00</h3>
+                <p>睡到飽，12點退房。行李暫放飯店寄物，輕裝去逛最後一段。</p>
+                <div class="map-row">
+                  <a class="btn" href="https://maps.app.goo.gl/j6277uUyZcDsDYKr9" target="_blank" rel="noopener">Tosei Hotel</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>12:30</strong><span>Last Walk</span></div>
+              <div class="stop-content">
+                <h3>🏮 <span class="place">伝法院通商店街</span>（淺草雷門）</h3>
+                <p>雷門旁的老街商店街，最後一次在淺草閒逛。買點手信、拍幾張照，讓東京的尾聲好好發生。</p>
+                <div class="map-row">
+                  <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E4%BC%9D%E6%B3%95%E9%99%A2%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97+%E6%B5%85%E8%8D%89" target="_blank" rel="noopener">Open in Google Maps</a>
+                  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kaminarimon+Asakusa" target="_blank" rel="noopener">雷門</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>14:30</strong><span>Transfer</span></div>
+              <div class="stop-content">
+                <h3>🚆 前往成田機場</h3>
+                <p>搭 Skyliner 或京成特急出發，目標 16:30 前抵達成田第二航廈。提前算好時間，不慌不忙。</p>
+                <div class="map-row">
+                  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2" target="_blank" rel="noopener">成田機場第二航廈</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>16:30</strong><span>Airport</span></div>
+              <div class="stop-content">
+                <h3>🛂 抵達成田機場・辦理登機</h3>
+                <p>抵達第二航廈，辦理 CI0127 登機手續，通關後可以好好享受候機室與貴賓室時光。</p>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>16:30+</strong><span>Lounge</span></div>
+              <div class="stop-content">
+                <h3>✨ 享受貴賓室</h3>
+                <p>最後一站。舒服坐著、回味五天的每一幕，在這裡幫這趟旅行畫上完美句點。</p>
+              </div>
+            </div>
+
+            <div class="stop">
+              <div class="time"><strong>18:35</strong><span>Departure</span></div>
+              <div class="stop-content">
+                <h3>✈️ CI0127 NRT → KHH｜起飛</h3>
+                <p>18:35 從成田起飛，21:40 抵達高雄。五天的東京生日旅行，完美落幕。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ═══════════════ MAPS QUICK LINKS ═══════════════ -->
       <section class="section" id="maps">
         <div class="section-head reveal">
           <div>
             <h2>Maps Quick Links</h2>
-            <p>把最常點的地點先集中起來。之後要加 Day 3～Day 5，也可以照這個格式一路擴充下去。</p>
+            <p>五天所有地點集中在這裡，隨時點開 Google Maps 直接導航。</p>
           </div>
         </div>
 
         <div class="links-grid">
           <article class="glass-panel reveal">
             <div class="panel-inner">
-              <div class="badge">Day 1</div>
+              <div class="badge">Day 1 · 07.02</div>
               <ul>
-                <li><a href="https://www.google.com/maps/search/?api=1&query=%E4%BF%A1%E5%B7%9E%E8%95%8E%E9%BA%A5%E9%BA%B5%20Soji%E5%9D%8A%20%E6%88%90%E7%94%B0%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4%E7%AC%AC%EF%BC%92%EF%BC%B4%E5%BA%97" target="_blank" rel="noopener">信州蕎麥麵 Soji坊 成田國際機場第２Ｔ店</a></li>
+                <li><a href="https://maps.app.goo.gl/DBctqQuZ7dFBX7E8A" target="_blank" rel="noopener">信州蕎麥麵 Soji坊 成田T2店</a></li>
                 <li><a href="https://maps.app.goo.gl/j6277uUyZcDsDYKr9" target="_blank" rel="noopener">Tosei Hotel Cocone Asakusa Kuramae</a></li>
-                <li><a href="https://maps.app.goo.gl/zdXpsFpiFy2v6wU9A" target="_blank" rel="noopener">Bugsy’s Hideout</a></li>
-                <li><a href="https://www.google.com/maps/search/?api=1&query=Tokyo+Skytree" target="_blank" rel="noopener">Tokyo Skytree</a></li>
-                <li><a href="https://www.google.com/maps/search/?api=1&query=Kaminarimon" target="_blank" rel="noopener">Kaminarimon</a></li>
+                <li><a href="https://maps.app.goo.gl/zdXpsFpiFy2v6wU9A" target="_blank" rel="noopener">Bugsy's Hideout</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Tokyo+Skytree" target="_blank" rel="noopener">Tokyo Skytree 晴空塔</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Kaminarimon+Asakusa" target="_blank" rel="noopener">淺草雷門</a></li>
               </ul>
             </div>
           </article>
 
           <article class="glass-panel reveal">
             <div class="panel-inner">
-              <div class="badge">Day 2</div>
+              <div class="badge">Day 2 · 07.03</div>
               <ul>
                 <li><a href="https://maps.app.goo.gl/aGYTa19eS4mQdMvMA" target="_blank" rel="noopener">今半別館</a></li>
                 <li><a href="https://maps.app.goo.gl/Dwhtbyt1VpouYMpPA" target="_blank" rel="noopener">FUGLEN ASAKUSA</a></li>
-                <li><a href="https://maps.app.goo.gl/SHTWq3HynsmNn3KA8" target="_blank" rel="noopener">深町 てんぷら深町</a></li>
+                <li><a href="https://maps.app.goo.gl/SHTWq3HynsmNn3KA8" target="_blank" rel="noopener">てんぷら深町</a></li>
                 <li><a href="https://maps.app.goo.gl/B5eEihh6iKyTnajbA" target="_blank" rel="noopener">BodyBreath!</a></li>
-                <li><a href="https://www.google.com/maps/search/?api=1&query=Tokyo+Station" target="_blank" rel="noopener">東京車站</a></li>
-                <li><a href="https://www.google.com/maps/search/?api=1&query=Ginza" target="_blank" rel="noopener">銀座</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="glass-panel reveal">
+            <div class="panel-inner">
+              <div class="badge">Day 3 · 07.04</div>
+              <ul>
+                <li><a href="https://maps.app.goo.gl/2cQmx3HYavPUF7iH9" target="_blank" rel="noopener">珈琲館 トーセイホテル浅草蔵前店</a></li>
+                <li><a href="https://maps.app.goo.gl/CTUrFLNZEWW7PoXd7" target="_blank" rel="noopener">Starbucks Reserve® Roastery Tokyo</a></li>
+                <li><a href="https://maps.app.goo.gl/df1zLURoCZ6rbCrMA" target="_blank" rel="noopener">橫濱夜花火</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="glass-panel reveal">
+            <div class="panel-inner">
+              <div class="badge">Day 4 · 07.05 · 澀谷</div>
+              <ul>
+                <li><a href="https://maps.app.goo.gl/q86uX1AJXekwzPHZA" target="_blank" rel="noopener">センタービーフ渋谷店</a></li>
+                <li><a href="https://maps.app.goo.gl/1NTou4oj7tF1ao3N7" target="_blank" rel="noopener">EDW yellow Shibuya yellow</a></li>
+                <li><a href="https://maps.app.goo.gl/sWzPg2dbMTerpRHW7" target="_blank" rel="noopener">豬排丼屋 瑞兆</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="glass-panel reveal">
+            <div class="panel-inner">
+              <div class="badge">Day 4 · 07.05 · 表參道</div>
+              <ul>
+                <li><a href="https://maps.app.goo.gl/q5zreBPhz9c5JhD37" target="_blank" rel="noopener">THE MATCHA TOKYO 表参道</a></li>
+                <li><a href="https://maps.app.goo.gl/pckxZ56TFXHQwbVx7" target="_blank" rel="noopener">SHIRO 表参道本店</a></li>
+                <li><a href="https://maps.app.goo.gl/WTVxtbqfK8BbhXE26" target="_blank" rel="noopener">しゃぶしゃぶ 山笑ふ 表参道店</a></li>
+                <li><a href="https://maps.app.goo.gl/2znoJwsrgH29niPE8" target="_blank" rel="noopener">Sweet Check</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="glass-panel reveal">
+            <div class="panel-inner">
+              <div class="badge">Day 4 · 07.05 · 新宿・池袋</div>
+              <ul>
+                <li><a href="https://maps.app.goo.gl/TFzA47d71UyG71Cg6" target="_blank" rel="noopener">AALIYA COFFEE ROASTERS</a></li>
+                <li><a href="https://maps.app.goo.gl/rSiKjgNW4nXE5CET6" target="_blank" rel="noopener">VERVE COFFEE ROASTERS NEWoMan</a></li>
+                <li><a href="https://maps.app.goo.gl/iugWXeDHakGj9o4c8" target="_blank" rel="noopener">CAFE AALIYA</a></li>
+                <li><a href="https://maps.app.goo.gl/X2GBK2wFWKdyrxrGA" target="_blank" rel="noopener">味道苑 池袋はなれ店</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="glass-panel reveal">
+            <div class="panel-inner">
+              <div class="badge">Day 5 · 07.06 · Departure</div>
+              <ul>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=%E4%BC%9D%E6%B3%95%E9%99%A2%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97+%E6%B5%85%E8%8D%89" target="_blank" rel="noopener">伝法院通商店街</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2" target="_blank" rel="noopener">成田機場第二航廈</a></li>
               </ul>
             </div>
           </article>
@@ -873,7 +1417,7 @@
       </section>
 
       <div class="footer">
-        Tokyo Birthday Trip 2026｜Jason ❤️ Nick｜Frosted Glass Edition
+        Tokyo Birthday Trip 2026｜Jason ❤️ Nick｜2026.07.02 — 07.06
       </div>
     </main>
   </div>
@@ -886,7 +1430,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.08 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
